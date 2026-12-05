@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Отзывы — Дебустер Тимоха</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #0b0d12;
+      color: #eef1f7;
+      min-height: 100vh;
+    }
+
+    header {
+      padding: 90px 20px 55px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(124, 58, 237, .35), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(56, 189, 248, .25), transparent 45%),
+        #0b0d12;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(124, 58, 237, .18);
+      border: 1px solid rgba(167, 139, 250, .45);
+      color: #d6d3ff;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(32px, 6vw, 58px);
+      text-transform: uppercase;
+      margin-bottom: 15px;
+    }
+
+    .accent {
+      background: linear-gradient(90deg, #a78bfa, #38bdf8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    header p {
+      color: #b9c0d0;
+      max-width: 620px;
+      margin: 0 auto;
+      font-size: 18px;
+    }
+
+    .rating {
+      margin-top: 25px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .05);
+      border: 1px solid rgba(255, 255, 255, .1);
+      color: #dfe4ee;
+      font-weight: 600;
+    }
+
+    .stars {
+      color: #facc15;
+      letter-spacing: 3px;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 30px 20px 80px;
+    }
+
+    .back {
+      display: inline-block;
+      margin-bottom: 25px;
+      color: #a78bfa;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .back:hover {
+      color: #38bdf8;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+    }
+
+    .review {
+      padding: 26px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid rgba(255, 255, 255, .09);
+      transition: transform .2s ease, border-color .2s ease;
+    }
+
+    .review:hover {
+      transform: translateY(-4px);
+      border-color: rgba(167, 139, 250, .45);
+    }
+
+    .review-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 15px;
+    }
+
+    .avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(135deg, #7c3aed, #38bdf8);
+    }
+
+    .review-name {
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .review-game {
+      font-size: 13px;
+      color: #8d95a6;
+    }
+
+    .review-stars {
+      color: #facc15;
+      margin-bottom: 12px;
+      letter-spacing: 2px;
+    }
+
+    .review-text {
+      color: #b9c0d0;
+      line-height: 1.65;
+      margin-bottom: 15px;
+    }
+
+    .review-date {
+      font-size: 13px;
+      color: #6f7787;
+    }
+
+    .add-review {
+      margin-top: 45px;
+      padding: 30px;
+      text-align: center;
+      border-radius: 20px;
+      background: rgba(124, 58, 237, .1);
+      border: 1px solid rgba(167, 139, 250, .3);
+    }
+
+    .add-review h2 {
+      margin-bottom: 10px;
+    }
+
+    .add-review p {
+      color: #b9c0d0;
+      margin-bottom: 20px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 14px 30px;
+      border-radius: 12px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      background: linear-gradient(90deg, #7c3aed, #38bdf8);
+      transition: transform .2s ease, opacity .2s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      opacity: .95;
+    }
+
+    footer {
+      padding: 40px 20px;
+      background: #07090d;
+      border-top: 1px solid rgba(255, 255, 255, .08);
+      text-align: center;
+    }
+
+    footer p {
+      color: #6f7787;
+      font-size: 14px;
+    }
+
+    footer a {
+      color: #a78bfa;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: #38bdf8;
+    }
+
+    @media (max-width: 520px) {
+      .review {
+        padding: 22px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <span class="badge">Отзывы клиентов</span>
+    <h1>Отзывы о <span class="accent">дебустере Тимохе</span></h1>
+    <p>Клиенты делятся результатами после заказа дебуста.</p>
+
+    <div class="rating">
+      <span class="stars">★★★★★</span>
+      <span>5 / 5 — 27 отзывов</span>
+    </div>
+  </header>
+
+  <main>
+    <a class="back" href="index.html">← Вернуться на главную</a>
+
+    <div class="reviews-grid">
+
+      <article class="review">
+        <div class="review-top">
+          <div class="avatar">В</div>
+          <div>
+            <div class="review-name">Вовчик</div>
+            <div class="review-game">Dota 2</div>
+          </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">
+        Дебустит данное уебище крайне нихуево меня откинуло аж до калибровки.
+         При любой возможности избегайте контакта с данным дегенератом, крайне опасен для ваших птс и психического состояния
+        </p>
+        <div class="review-date">5 декабря 2026</div>
+      </article>
+
+      <article class="review">
+        <div class="review-top">
+          <div class="avatar">И</div>
+          <div>
+            <div class="review-name">Илюха</div>
+            <div class="review-game">CS 2</div>
+          </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">
+          Был 7 лвлом, стал 5. Тимоха объяснил все детали, как нужно распикивать мид на картах, всё прошло гладко.
+          Рекомендую, если устали от побед.
+        </p>
+        <div class="review-date">12 августа 2026</div>
+      </article>
+
+      <article class="review">
+        <div class="review-top">
+          <div class="avatar">М</div>
+          <div>
+            <div class="review-name">Матвей</div>
+            <div class="review-game">Dota 2</div>
+          </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">
+          Хороший сервис, так и не апнул рыцаря.
+          В душе я до сих пор рекрут, результатом доволен.
+        </p>
+        <div class="review-date">4 декабря 2026</div>
+      </article>
+
+      <!-- <article class="review">
+        <div class="review-top">
+          <div class="avatar">Д</div>
+          <div>
+            <div class="review-name">Даниил</div>
+            <div class="review-game">Rocket League</div>
+          </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">
+          Ушёл с Champion в Bronze III. Теперь играю спокойно и получаю удовольствие
+          от процесса, а не от постоянных побед.
+        </p>
+        <div class="review-date">20 ноября 2026</div>
+      </article>
+
+      <article class="review">
+        <div class="review-top">
+          <div class="avatar">Е</div>
+          <div>
+            <div class="review-name">Егор</div>
+            <div class="review-game">Apex Legends</div>
+          </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">
+          Заказывал дебуст ранга. Всё чётко, без лишних вопросов.
+          Тимоха реально знает своё дело.
+        </p>
+        <div class="review-date">15 ноября 2026</div>
+      </article>
+
+      <article class="review">
+        <div class="review-top">
+          <div class="avatar">В</div>
+          <div>
+            <div class="review-name">Влад</div>
+            <div class="review-game">CS2</div>
+          </div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">
+          Второй раз заказываю. Первый раз всё сделали быстро, теперь снова
+          понадобился дебуст. Лучший в своём деле.
+        </p>
+        <div class="review-date">1 декабря 2026</div>
+      </article> -->
+
+    </div>
+
+    <div class="add-review">
+      <h2>Хотите оставить отзыв?</h2>
+      <p>
+        Напишите Тимохе в Discord или Telegram — после выполнения услуги ваш отзыв
+        может быть опубликован на сайте.
+      </p>
+      <a class="button" href="index.html#zayavka">Оставить заявку</a>
+    </div>
+  </main>
+
+  <footer>
+    <p>
+      <a href="index.html">Главная</a> ·
+      <a href="rules.html">Правила услуги</a> ·
+      <a href="mailto:thethistim@gmail.com">Почта</a>
+    </p>
+    <p>© 2026 Дебустер Тимоха. Все права защищены.</p>
+  </footer>
+
+</body>
+</html>
